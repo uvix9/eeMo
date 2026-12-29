@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: eemo-photo-booth
+    runtime: python
+    plan: free
+    buildCommand: echo ready
+    startCommand: python server.py

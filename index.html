@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8f3" />
+  <title>Two of Us — A little photo booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261204-1642" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Two of Us home"><span class="brand-mark">♡</span><span>two of us<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> a tiny booth for two</div>
+    <button class="help-button" id="helpButton" aria-label="How it works">?</button>
+  </header>
+
+  <main>
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✳</span> YOUR LITTLE CORNER OF THE INTERNET</div>
+          <h1>Good things<br>look better <em>together.</em></h1>
+          <p class="intro">Meet here, pick your favorite frames, and make a photo strip worth keeping. Just you, your person, and a little bit of silliness.</p>
+          <div class="home-actions">
+            <button class="button button-primary" id="createButton">Create Room</button>
+            <button class="button button-quiet" id="joinButton">Join Room</button>
+          </div>
+          <div class="tiny-proof"><span class="mini-avatars"><i>J</i><i>M</i><i>♡</i></span> made for your favorite person</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of two friends in a photo booth">
+          <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✳</div>
+          <div class="booth-card">
+            <div class="booth-top"><span>GOOD TIMES CLUB</span><span>NO. 02</span></div>
+            <div class="photo-pair">
+              <div class="portrait portrait-peach"><span class="sun">☼</span><span class="person person-one"><i></i><b></b><em></em></span><span class="cursor cursor-pink">●</span></div>
+              <div class="portrait portrait-lilac"><span class="person person-two"><i></i><b></b><em></em></span><span class="cursor cursor-blue">●</span></div>
+            </div>
+            <div class="booth-caption"><span>you + me</span><span>♡</span><span>forever-ish</span></div>
+          </div>
+          <div class="floating-note note-top"><span>✿</span> pick a frame</div>
+          <div class="floating-note note-bottom"><span class="note-dot"></span> together, in real time</div>
+          <div class="scribble">♡</div>
+        </div>
+      </div>
+      <div class="how-row">
+        <div><span class="step-number">01</span><span><b>Make your room</b><small>Invite your person with a tiny code</small></span></div>
+        <div><span class="step-number">02</span><span><b>Choose your look</b><small>Find a frame that feels like you</small></span></div>
+        <div><span class="step-number">03</span><span><b>Say cheese!</b><small>Make something worth keeping</small></span></div>
+      </div>
+      <footer>MADE WITH A LITTLE EXTRA LOVE <span>♡</span></footer>
+    </section>
+
+    <section class="screen create-room-screen" id="createRoomScreen" aria-label="Create a room">
+      <div class="generated-code" id="generatedCode" aria-label="Your six-character room code"></div>
+      <button class="create-copy-hit" id="createCopyButton" aria-label="Copy room code">Copy Code</button>
+      <button class="create-back-hit" id="createHomeButton" aria-label="Back to home"></button>
+      <div class="sr-only" id="copyAnnouncement" aria-live="polite"></div>
+    </section>
+
+    <section class="screen join-room-screen" id="joinRoomScreen" aria-label="Join a room">
+      <div class="join-code-inputs" id="joinCodeInputs" aria-label="Enter your six-character room code">
+        <input aria-label="Code character 1" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <input aria-label="Code character 2" maxlength="1" inputmode="numeric">
+        <input aria-label="Code character 3" maxlength="1" inputmode="numeric">
+        <input aria-label="Code character 4" maxlength="1" inputmode="text">
+        <input aria-label="Code character 5" maxlength="1" inputmode="text">
+        <input aria-label="Code character 6" maxlength="1" inputmode="text">
+      </div>
+      <button class="join-submit-hit" id="joinSubmitButton" aria-label="Enter your code"></button>
+      <button class="join-back-hit" id="joinBackButton" aria-label="Back to home"></button>
+      <div class="join-error" id="joinPageError" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="screen lobby-screen" id="lobbyScreen" aria-label="Choose your name and cursor color">
+      <label class="sr-only" for="lobbyName">Your name</label>
+      <input class="lobby-name-input" id="lobbyName" maxlength="18" placeholder="Type your name" autocomplete="nickname">
+      <div class="lobby-color-options" role="group" aria-label="Pick a color">
+        <button class="lobby-color-choice yellow-choice" data-color="yellow" aria-label="Choose yellow">Yellow</button>
+        <button class="lobby-color-choice blue-choice" data-color="blue" aria-label="Choose blue">Blue</button>
+      </div>
+      <button class="lobby-ready-hit" id="lobbyReady" aria-label="Ready"></button>
+      <div class="lobby-player-status" id="playerOneStatus" aria-live="polite"></div>
+      <div class="lobby-player-status" id="playerTwoStatus" aria-live="polite"></div>
+      <button class="lobby-back-hit" id="lobbyBack" aria-label="Back"></button>
+      <div class="lobby-cursor remote-cursor" id="remoteCursor" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M2 1v28l7-8 5 10 5-3-5-10 9 0z" fill="currentColor" stroke="#3b2d34" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="lobby-toast" id="lobbyToast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="screen flow-screen" id="roomScreen">
+      <button class="back-link" id="backHome">← <span>Back home</span></button>
+      <div class="flow-heading"><div class="eyebrow">STEP 01 <span>·</span> YOUR SHARED SPACE</div><h2 id="roomTitle">Make a room<br>for <em>two.</em></h2><p id="roomDescription">Pick your color, then send your person the room code.</p></div>
+      <div class="room-panel">
+        <div class="room-form">
+          <label for="nameInput">WHAT SHOULD WE CALL YOU?</label>
+          <input id="nameInput" maxlength="14" value="You" placeholder="Your name" />
+          <div class="color-label">PICK YOUR CURSOR COLOR <span>your person gets their own</span></div>
+          <div class="swatches" role="group" aria-label="Cursor color">
+            <button class="swatch selected" data-color="#e8758d" aria-label="Rose" style="--swatch:#e8758d"></button><button class="swatch" data-color="#6e91d5" aria-label="Blue" style="--swatch:#6e91d5"></button><button class="swatch" data-color="#7fa77a" aria-label="Sage" style="--swatch:#7fa77a"></button><button class="swatch" data-color="#e6a34f" aria-label="Mango" style="--swatch:#e6a34f"></button><button class="swatch" data-color="#9a7bc1" aria-label="Lilac" style="--swatch:#9a7bc1"></button>
+          </div>
+          <button class="button button-primary full-button" id="roomContinue">Create my room <span>→</span></button>
+          <p class="fine-print">No account needed. Just the two of you.</p>
+        </div>
+        <div class="room-preview"><div class="preview-head"><span class="live-dot"></span> YOUR BOOTH IS WAITING</div><div class="preview-picture"><span class="preview-heart">♡</span><div class="preview-person"><i></i><b></b></div><div class="preview-cursor">➤</div></div><p>Little moments<br>look good on you.</p></div>
+      </div>
+    </section>
+
+    <section class="screen flow-screen" id="inviteScreen">
+      <button class="back-link" id="backRoom">← <span>Back</span></button>
+      <div class="flow-heading"><div class="eyebrow">ROOM READY <span>·</span> SEND AN INVITE</div><h2>Pass them<br>the <em>key.</em></h2><p>Text this little code to your person. You'll be together in a blink.</p></div>
+      <div class="invite-card"><div class="code-caption">YOUR ROOM CODE</div><div class="room-code" id="roomCode">482FOX</div><button class="button button-primary" id="copyCode">Copy invite code <span>▣</span></button><div class="invite-divider"><span></span> OR JOIN THEIR ROOM <span></span></div><label class="join-label" for="joinCode">ENTER A ROOM CODE</label><div class="join-row"><input id="joinCode" maxlength="6" placeholder="000ABC" autocomplete="off"><button class="button button-dark" id="enterRoom">Join room <span>→</span></button></div><p class="error-message" id="joinError"></p></div>
+    </section>
+
+    <section class="screen selection-screen" id="framesScreen" aria-label="Choose a photo strip">
+      <button class="frame-leave-hit" id="leaveFrames" aria-label="Leave and return home"></button>
+      <div class="frame-outline outline-four" id="outlineFour"></div>
+      <div class="frame-outline outline-two" id="outlineTwo"></div>
+      <div class="frame-outline outline-three" id="outlineThree"></div>
+      <button class="frame-select-hit select-four" data-frame="four" aria-label="Select the four-row frame">Select</button>
+      <button class="frame-select-hit select-two" data-frame="two" aria-label="Select the two-row frame">Select</button>
+      <button class="frame-select-hit select-three" data-frame="three" aria-label="Select the three-row frame">Select</button>
+      <div class="frame-remote-cursor" id="frameRemoteCursor" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M2 1v28l7-8 5 10 5-3-5-10 9 0z" fill="currentColor" stroke="#3b2d34" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="sr-only" id="frameAnnouncement" aria-live="polite"></div>
+    </section>
+
+    <section class="screen booth-screen" id="boothScreen" aria-label="Take your photo strip">
+      <button class="booth-leave-hit" id="backFrames" aria-label="Leave and return home"></button>
+      <div class="frame-remote-cursor booth-remote-cursor" id="boothRemoteCursor" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M2 1v28l7-8 5 10 5-3-5-10 9 0z" fill="currentColor" stroke="#3b2d34" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="booth-player-counter counter-one" id="boothPlayerOneCounter"></div>
+      <div class="booth-player-counter counter-two" id="boothPlayerTwoCounter"></div>
+      <div class="booth-camera-sticker" aria-hidden="true"></div>
+      <div class="booth-frame-mask" id="boothFrameMask">
+        <div class="booth-photo-grid" id="boothPhotoGrid"></div>
+        <video class="booth-camera-feed" id="boothCameraFeed" autoplay playsinline muted></video>
+      </div>
+      <button class="booth-record-hit" id="captureButton" aria-label="Click to record"></button>
+      <div class="booth-countdown" id="boothCountdown" aria-live="assertive"></div>
+      <div class="booth-message" id="cameraNote" role="status" aria-live="polite"></div>
+      <button class="booth-retake-hit" id="retakeButton" disabled aria-label="Retake all photos"></button>
+      <div class="booth-review-backdrop" id="boothReview" aria-modal="true" role="dialog" aria-labelledby="reviewHeading">
+        <div class="booth-review-card">
+          <h2 id="reviewHeading" class="sr-only">Review your photo strip</h2>
+          <button class="review-choice" id="likePhotosButton">I like the photos</button>
+          <button class="review-choice" id="reviewRetakeButton">Retake</button>
+          <p id="reviewStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <canvas id="photoCanvas" hidden></canvas>
+    </section>
+
+    <section class="screen decorate-screen" id="decorateScreen" aria-label="Decorate your photo strip">
+      <button class="decorate-leave" id="decorateLeave">‹ Leave</button>
+      <header class="decorate-header"><span class="decorate-kicker">THE GOOD PART</span><h1>Make it <em>yours</em></h1><p>Pick a sticker, then tap a photo to place it. Your person will see it too.</p></header>
+      <div class="decorate-workspace">
+        <div class="decorate-strip-wrap">
+          <div class="decorate-player-names" id="decoratePlayerNames"></div>
+          <div class="decorate-strip" id="decorateStrip"></div>
+        </div>
+        <aside class="decorate-tools">
+          <h2>A little decoration</h2>
+          <p>Choose a sticker, then tap a frame.</p>
+          <div class="decorate-sticker-list" role="group" aria-label="Choose a sticker">
+            <button class="decorate-sticker selected" data-sticker="♥" aria-label="Heart sticker">♥</button>
+            <button class="decorate-sticker" data-sticker="♡" aria-label="Outline heart sticker">♡</button>
+            <button class="decorate-sticker" data-sticker="✿" aria-label="Flower sticker">✿</button>
+            <button class="decorate-sticker" data-sticker="✦" aria-label="Sparkle sticker">✦</button>
+            <button class="decorate-sticker" data-sticker="☻" aria-label="Smile sticker">☻</button>
+            <button class="decorate-sticker" data-sticker="★" aria-label="Star sticker">★</button>
+          </div>
+          <p class="decorate-sync-note" id="decorateStatus" role="status">Your decorations appear on both screens.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="helpModal"><div class="modal-card"><button class="modal-close" id="closeHelp">×</button><div class="eyebrow">A VERY LITTLE HOW-TO</div><h3>Better together.</h3><p>Make a room and share its code. Your person joins from their device, picks their own cursor color, and chooses a frame. Once you’ve both picked, the booth is yours.</p><button class="button button-primary" id="gotIt">Got it <span>♡</span></button></div></div>
+  <script src="app.js?v=20261204-1642"></script>
+</body>
+</html>
